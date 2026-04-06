@@ -1,0 +1,197 @@
+.landing-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  /* Neat dotted background for that educational / notebook vibe */
+  background-image: radial-gradient(var(--border-light) 2px, transparent 2px);
+  background-size: 40px 40px;
+  padding: 2rem;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+  max-width: 1200px;
+  width: 100%;
+  align-items: center;
+  animation: fadeIn 0.8s ease-out;
+}
+
+@media (min-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Left Content Area */
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  z-index: 10;
+}
+
+.pw-badge {
+  background: rgba(234, 179, 8, 0.15);
+  color: #B45309;
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  width: fit-content;
+  border: 1px solid rgba(234, 179, 8, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.pw-logo {
+  display: flex;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: 4.5rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.03em;
+  color: var(--text-main);
+  line-height: 1.1;
+}
+
+.pw-highlight {
+  color: var(--accent-primary);
+}
+
+.hero-subtitle {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  line-height: 1.7;
+  max-width: 480px;
+}
+
+.btn-start {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  font-size: 1.15rem;
+  padding: 1.1rem 2.5rem;
+  border-radius: 12px; /* Ed-tech square-ish buttons */
+  background-color: var(--accent-primary);
+  color: #1a1a1a;
+  margin-top: 1rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(234, 179, 8, 0.3);
+  width: fit-content;
+}
+
+.btn-start:hover {
+  transform: translateY(-3px);
+  background-color: var(--accent-hover);
+  box-shadow: 0 8px 25px rgba(234, 179, 8, 0.5);
+}
+
+/* Right Content Area: Special Design Mockup */
+.hero-visual {
+  position: relative;
+  height: 500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mockup-card {
+  position: absolute;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-lg);
+  width: 320px;
+  transition: all 0.5s ease;
+}
+
+/* Floating Animation Keyframes */
+@keyframes floatPrimary {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(2deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes floatSecondary {
+  0% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-10px) rotate(-8deg); }
+  100% { transform: translateY(0) rotate(-5deg); }
+}
+
+@keyframes floatTertiary {
+  0% { transform: translateY(0) rotate(5deg) scale(0.9); }
+  50% { transform: translateY(15px) rotate(8deg) scale(0.9); }
+  100% { transform: translateY(0) rotate(5deg) scale(0.9); }
+}
+
+.card-main {
+  z-index: 3;
+  animation: floatPrimary 6s ease-in-out infinite;
+}
+
+.card-behind {
+  z-index: 2;
+  top: 10%;
+  left: -5%;
+  opacity: 0.9;
+  filter: blur(1px);
+  animation: floatSecondary 7s ease-in-out infinite;
+  border-left: 5px solid var(--accent-secondary); 
+}
+
+.card-small {
+  z-index: 4;
+  bottom: 5%;
+  right: -5%;
+  width: 250px;
+  animation: floatTertiary 5s ease-in-out infinite;
+  background: #F8FAFC;
+  border-bottom: 5px solid var(--accent-primary);
+}
+
+/* Mockup internal designs */
+.mock-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.mock-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--border-light);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.mock-line {
+  height: 8px;
+  background: var(--border-light);
+  border-radius: 4px;
+  width: 100%;
+}
+
+.mock-line.short { width: 60%; }
+.mock-line.yellow { background: var(--accent-primary); }
+.mock-line.blue { background: var(--accent-secondary); width: 40%; }
