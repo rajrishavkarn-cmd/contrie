@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, GraduationCap, Settings as SettingsIcon } from 'lucide-react';
+import { ArrowLeft, GraduationCap, Settings as SettingsIcon, Sparkles } from 'lucide-react';
 import '../App.css';
 import MembersManager from '../components/MembersManager';
 import ExpenseForm from '../components/ExpenseForm';
@@ -79,6 +79,8 @@ function Dashboard() {
             members={members} 
             onAddMember={addMember} 
             onRemoveMember={removeMember} 
+            expenses={expenses}
+            currency={currency}
           />
           
           <SettlementView 
@@ -100,10 +102,9 @@ function Dashboard() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem'}}>
               <ExpenseChart expenses={expenses} currency={currency} members={members} />
               <SpendingBarChart expenses={expenses} currency={currency} members={members} />
-              <div style={{ gridColumn: '1 / -1' }}>
-                  <ExpenseTrendChart expenses={expenses} currency={currency} />
-              </div>
           </div>
+          
+          <ExpenseTrendChart expenses={expenses} currency={currency} />
 
           <ExpenseHistory 
             expenses={expenses} 

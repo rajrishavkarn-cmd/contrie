@@ -141,30 +141,30 @@
   background: var(--accent-hover);
 }
 
-/* THE PLANE FLYING ANIMATION */
+/* THE PLANE FLYING HORIZONTALLY ACROSS ANIMATION */
 .plane-takeoff {
   position: absolute;
   left: -50px; /* Start outside the button on the left */
-  animation: planeFlyAcross 1.2s ease-in-out forwards;
+  animation: planeFlyAcrossHorizontal 1.2s ease-in-out forwards;
 }
 
-@keyframes planeFlyAcross {
+@keyframes planeFlyAcrossHorizontal {
   0% {
     left: -50px;
     top: 50%;
     transform: translateY(-50%) rotate(0deg);
     opacity: 0;
   }
-  30% {
-    left: 20%;
-    top: 45%;
+  20% {
+    left: 0%;
+    top: 50%;
     opacity: 1;
-    transform: translateY(-50%) rotate(-10deg);
+    transform: translateY(-50%) rotate(0deg);
   }
   100% {
     left: 150%; /* Fly way across and out the right side */
-    top: 20%;
-    transform: translateY(-50%) rotate(-25deg);
+    top: 30%; /* Slight upward angle at the very end */
+    transform: translateY(-50%) rotate(-15deg);
     opacity: 0.5;
   }
 }

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Receipt, PlusCircle, AlertCircle } from 'lucide-react';
+import { Receipt, PlusCircle, AlertCircle, Sparkles } from 'lucide-react';
 
 export default function ExpenseForm({ members, onAddExpense, currency }) {
   const [description, setDescription] = useState('');
@@ -25,9 +25,12 @@ export default function ExpenseForm({ members, onAddExpense, currency }) {
 
   return (
     <div className="glass-panel">
-      <h2 className="section-title">
+      <div className="form-magic-badge">
+        <Sparkles size={14} /> NEW EXPENSE
+      </div>
+      <h2 className="section-title" style={{ marginTop: '0.5rem' }}>
         <Receipt size={24} color="var(--accent-primary)" />
-        Add Expense
+        Track Spending
       </h2>
 
       {members.length === 0 ? (
