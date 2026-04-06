@@ -135,3 +135,6 @@ button.danger:hover {
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
+ 
+.logo-icon { width: 68px; height: 68px; margin-right: 1rem; border-radius: 12px; } 
+.logo-icon-sm { width: 42px; height: 42px; margin-right: 0.6rem; border-radius: 8px; }

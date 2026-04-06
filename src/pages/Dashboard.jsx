@@ -4,6 +4,8 @@ import { ArrowLeft, GraduationCap, Settings as SettingsIcon } from 'lucide-react
 import '../App.css';
 import MembersManager from '../components/MembersManager';
 import ExpenseForm from '../components/ExpenseForm';
+import ExpenseChart from '../components/ExpenseChart';
+import { SpendingBarChart, ExpenseTrendChart } from '../components/AdditionalCharts';
 import ExpenseHistory from '../components/ExpenseHistory';
 import SettlementView from '../components/SettlementView';
 
@@ -60,7 +62,7 @@ function Dashboard() {
           </Link>
           
           <h1 className="pw-logo" style={{ fontSize: '2rem' }}>
-            <GraduationCap size={32} className="pw-highlight" style={{marginRight: '0.4rem'}} />
+            <img src="/logo.png" alt="Contrie Logo" className="logo-icon-sm" />
             CONTRIE<span className="pw-highlight">.</span>
           </h1>
         </div>
@@ -87,12 +89,22 @@ function Dashboard() {
         </div>
 
         {/* Right Column: Adding and Viewing Expenses */}
-        <div className="col-right">
+        <div className="col-right" style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
           <ExpenseForm 
             members={members} 
             onAddExpense={addExpense} 
             currency={currency}
           />
+          
+          {/* Analytics Dashboard Grid */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem'}}>
+              <ExpenseChart expenses={expenses} currency={currency} members={members} />
+              <SpendingBarChart expenses={expenses} currency={currency} members={members} />
+              <div style={{ gridColumn: '1 / -1' }}>
+                  <ExpenseTrendChart expenses={expenses} currency={currency} />
+              </div>
+          </div>
+
           <ExpenseHistory 
             expenses={expenses} 
             members={members} 

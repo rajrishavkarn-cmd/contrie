@@ -17,7 +17,7 @@ function LandingPage() {
           </div>
           
           <h1 className="pw-logo">
-            <GraduationCap size={56} className="pw-highlight" style={{marginRight: '0.2rem'}} />
+            <img src="/logo.png" alt="Contrie Logo" className="logo-icon" />
             CONTRIE<span className="pw-highlight">.</span>
           </h1>
           
@@ -26,7 +26,7 @@ function LandingPage() {
           </p>
           
           <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', marginTop: '0.5rem' }}>
-            <Link to="/app" className="btn-start">
+            <Link to="/setup" className="btn-start">
               Open Dashboard
               <ArrowRight size={20} />
             </Link>

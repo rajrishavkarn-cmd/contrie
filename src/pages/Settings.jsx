@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Settings as SettingsIcon, Trash2, CheckCircle, Home, Info, LogOut } from 'lucide-react';
+import { ArrowLeft, Settings as SettingsIcon, Trash2, CheckCircle, Home, Info, LogOut, HelpCircle } from 'lucide-react';
 import '../App.css';
 
 function Settings() {
   const navigate = useNavigate();
   const [currency, setCurrency] = useState('$');
   const [cleared, setCleared] = useState(false);
+
+  const [helpMode, setHelpMode] = useState(false);
 
   useEffect(() => {
     const savedCurrency = localStorage.getItem('contrie-currency');
@@ -76,6 +78,13 @@ function Settings() {
 
             <button 
               style={{ background: 'var(--bg-tertiary)', color: 'var(--text-main)', border: '1px solid var(--border-light)', justifyContent: 'flex-start' }}
+              onClick={() => setHelpMode(!helpMode)}
+            >
+              <HelpCircle size={20} color="var(--accent-primary)" /> {helpMode ? 'Close Help' : 'Help & Feedback'}
+            </button>
+
+            <button 
+              style={{ background: 'var(--bg-tertiary)', color: 'var(--text-main)', border: '1px solid var(--border-light)', justifyContent: 'flex-start' }}
               onClick={handleLogout}
             >
               <LogOut size={20} color="var(--danger)" /> Logout
@@ -83,6 +92,38 @@ function Settings() {
 
           </div>
         </div>
+
+        {/* Help & Feedback Section (Internal) */}
+        {helpMode && (
+        <div className="glass-panel" style={{ animation: 'fadeIn 0.3s ease-out' }}>
+          <h2 className="section-title">Help & Feedback</h2>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              <div style={{ padding: '1rem', background: 'var(--bg-tertiary)', borderRadius: '12px', border: '1px solid var(--border-light)' }}>
+                  <h3 style={{ fontSize: '0.95rem', marginBottom: '0.4rem', color: 'var(--accent-primary)' }}>Quick Guide</h3>
+                  <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+                      1. Add members to your group.<br/>
+                      2. Records expenses and who paid them.<br/>
+                      3. View the charts to see spending distribution.<br/>
+                      4. Check "Settlements" to see exactly who owes who!
+                  </p>
+              </div>
+              <div style={{ padding: '1rem', background: 'var(--bg-tertiary)', borderRadius: '12px', border: '1px solid var(--border-light)' }}>
+                  <h3 style={{ fontSize: '0.95rem', marginBottom: '0.4rem', color: 'var(--accent-primary)' }}>Technical Contacts</h3>
+                  <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', lineHeight: '1.5' }}>
+                      For more queries, please contact the <strong>technical heads</strong> of this website:
+                  </p>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginTop: '0.6rem' }}>
+                      <span style={{ background: 'rgba(234, 179, 8, 0.1)', color: 'var(--accent-hover)', padding: '0.3rem 0.6rem', borderRadius: '4px', fontVariantNumeric: 'tabular-nums', fontWeight: 600, fontSize: '0.85rem' }}>
+                        9430523540
+                      </span>
+                      <span style={{ background: 'rgba(234, 179, 8, 0.1)', color: 'var(--accent-hover)', padding: '0.3rem 0.6rem', borderRadius: '4px', fontVariantNumeric: 'tabular-nums', fontWeight: 600, fontSize: '0.85rem' }}>
+                        7631676802
+                      </span>
+                  </div>
+              </div>
+          </div>
+        </div>
+        )}
 
         {/* Preferences Section */}
         <div className="glass-panel">
