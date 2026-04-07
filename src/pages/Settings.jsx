@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Settings as SettingsIcon, Trash2, CheckCircle, Home, Info, LogOut, HelpCircle } from 'lucide-react';
+import { ArrowLeft, Settings as SettingsIcon, Trash2, CheckCircle, Home, Info, LogOut, HelpCircle, LayoutDashboard } from 'lucide-react';
 import '../App.css';
 
 function Settings() {
@@ -68,6 +68,14 @@ function Settings() {
             >
               <Home size={20} color="var(--accent-secondary)" /> Go to Home Page
             </button>
+
+            <button 
+              style={{ background: 'var(--bg-tertiary)', color: 'var(--text-main)', border: '1px solid var(--border-light)', justifyContent: 'flex-start' }}
+              onClick={() => navigate('/app')}
+            >
+              <LayoutDashboard size={20} color="var(--accent-primary)" /> Go to Dashboard
+            </button>
+
 
             <button 
               style={{ background: 'var(--bg-tertiary)', color: 'var(--text-main)', border: '1px solid var(--border-light)', justifyContent: 'flex-start' }}
